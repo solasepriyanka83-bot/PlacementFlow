@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CampusHire Login</title>
+
+<style>
+body {
+background-color: #4facfe;
+font-family: Arial, sans-serif;
+}
+
+.box {
+width: 350px;
+margin: 120px auto;
+padding: 25px;
+background-color: white;
+text-align: center;
+border-radius: 12px;
+}
+
+h2 {
+color: #2c3e50;
+}
+
+input, select, button {
+width: 90%;
+padding: 10px;
+margin: 8px 0;
+border-radius: 6px;
+border: 1px solid #ccc;
+}
+
+button {
+background-color: #667eea;
+color: white;
+border: none;
+cursor: pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>CampusHire Login</h2>
+
+<form onsubmit="loginUser(event)">
+
+<input type="text" id="username" placeholder="Username" required>
+
+<input type="password" id="password" placeholder="Password" required>
+
+<select id="role" required>
+<option value="">Login As</option>
+<option value="student">Student</option>
+<option value="admin">Admin</option>
+</select>
+
+<button type="submit">Login</button>
+
+</form>
+
+</div>
+
+<script>
+
+function loginUser(event){
+
+event.preventDefault();
+
+var user=document.getElementById("username").value;
+var pass=document.getElementById("password").value;
+var role=document.getElementById("role").value;
+
+if(user=="" || pass=="" || role==""){
+alert("Please fill all fields");
+return;
+}
+
+if(role=="student"){
+window.location="lcddashboard.html";
+}
+else if(role=="admin"){
+window.location="lcdprofile.html";
+}
+
+}
+
+</script>
+
+</body>
+</html>

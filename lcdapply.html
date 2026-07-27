@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Apply for Job - CampusHire</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(to right,#cfd9df,#e2ebf0);
+margin:0;
+}
+
+.container{
+width:420px;
+margin:80px auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 5px 12px rgba(0,0,0,0.2);
+}
+
+h2{
+text-align:center;
+color:#333;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:5px;
+font-size:16px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#4CAF50;
+color:white;
+border:none;
+border-radius:5px;
+font-size:18px;
+cursor:pointer;
+}
+
+button:hover{
+background:#3e8e41;
+}
+
+.back{
+margin-top:15px;
+display:block;
+text-align:center;
+background:#333;
+color:white;
+padding:10px;
+border-radius:5px;
+text-decoration:none;
+}
+
+.back:hover{
+background:#555;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Job Application Form</h2>
+
+<form onsubmit="submitForm(); return false;">
+
+<input type="text" id="name" placeholder="Enter Name" required>
+
+<input type="email" id="email" placeholder="Enter Email" required>
+
+<input type="text" id="branch" placeholder="Branch" required>
+
+<input type="text" id="skills" placeholder="Skills" required>
+
+<button type="submit">Submit Application</button>
+
+</form>
+
+<a href="lcdcompanies.html" class="back">Back to Companies</a>
+
+</div>
+
+<script>
+
+function submitForm(){
+
+var name=document.getElementById("name").value;
+var email=document.getElementById("email").value;
+var branch=document.getElementById("branch").value;
+var skills=document.getElementById("skills").value;
+
+var student={
+name:name,
+email:email,
+branch:branch,
+skills:skills
+};
+
+localStorage.setItem("application",JSON.stringify(student));
+
+alert("Application Submitted Successfully");
+
+// form clear
+document.getElementById("name").value="";
+document.getElementById("email").value="";
+document.getElementById("branch").value="";
+document.getElementById("skills").value="";
+
+// companies page open
+window.location.href="lcdcompanies.html";
+
+}
+
+</script>
+
+</body>
+</html>

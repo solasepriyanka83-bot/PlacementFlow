@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Application Status - CampusHire</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(to right,#cfd9df,#e2ebf0);
+margin:0;
+}
+
+.container{
+width:450px;
+margin:120px auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 5px 12px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+h2{
+color:#333;
+}
+
+.status{
+font-size:20px;
+margin-top:20px;
+color:green;
+}
+
+button{
+margin-top:15px;
+padding:10px 20px;
+background:#333;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#555;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Application Result</h2>
+
+<p id="result" class="status"></p>
+
+<br>
+
+<a href="lcdhome.html">
+<button>Back to Home</button>
+</a>
+
+<a href="lcdcompanies.html">
+<button>Company Details</button>
+</a>
+
+</div>
+
+<script>
+
+var company = localStorage.getItem("company");
+
+if(company){
+
+document.getElementById("result").innerHTML =
+"You have successfully applied for <b>"+company+"</b>";
+
+}else{
+
+document.getElementById("result").innerHTML =
+"You have not applied for any job yet.";
+
+}
+
+</script>
+
+</body>
+</html>

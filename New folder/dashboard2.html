@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard - CampusHire</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin:0;
+            background: linear-gradient(to right, #cfd9df, #e2ebf0);
+        }
+        h1 {
+            text-align: center;
+            padding: 20px;
+            color: #333;
+        }
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+            width: 90%;
+            max-width: 800px;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        th, td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            font-size: 16px;
+        }
+        th {
+            background-color: #0071c5;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f2f2f2;
+        }
+        .status-applied { color: #0071c5; font-weight: bold; }
+        .status-selected { color: green; font-weight: bold; }
+        .status-rejected { color: red; font-weight: bold; }
+
+        .back-button {
+            display: block;
+            width: 200px;
+            margin: 20px auto;
+            padding: 10px 0;
+            text-align: center;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+        .back-button:hover {
+            background-color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Student Dashboard</h1>
+
+<table id="dashboard-table">
+    <tr>
+        <th>Company</th>
+        <th>Role</th>
+        <th>Package</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+</table>
+
+<a href="lcdcompanies.html" class="back-button">Back to Companies</a>
+
+<script>
+    // Sample applied jobs data (you can later update dynamically)
+    const appliedJobs = [
+        {
+            company: "Infosys",
+            role: "Software Developer",
+            package: "6 LPA",
+            status: "Applied",
+            companyKey: "infosys"
+        },
+        {
+            company: "TCS",
+            role: "Web Developer",
+            package: "4.5 LPA",
+            status: "Selected",
+            companyKey: "tcs"
+        },
+        {
+            company: "Wipro",
+            role: "System Engineer",
+            package: "5 LPA",
+            status: "Rejected",
+            companyKey: "wipro"
+        }
+    ];
+
+    const table = document.getElementById("dashboard-table");
+
+    appliedJobs.forEach(job => {
+        const row = table.insertRow();
+        row.insertCell(0).innerText = job.company;
+        row.insertCell(1).innerText = job.role;
+        row.insertCell(2).innerText = job.package;
+
+        // Status with colors
+        const statusCell = row.insertCell(3);
+        statusCell.innerText = job.status;
+        if(job.status.toLowerCase() === "applied") statusCell.className = "status-applied";
+        else if(job.status.toLowerCase() === "selected") statusCell.className = "status-selected";
+        else if(job.status.toLowerCase() === "rejected") statusCell.className = "status-rejected";
+
+        // Action: View company details
+        const actionCell = row.insertCell(4);
+        const link = document.createElement("a");
+        link.href = `company-details.html?name=${job.companyKey}`;
+        link.innerText = "View";
+        actionCell.appendChild(link);
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Register - CampusHire</title>
+
+<style>
+
+body{
+font-family: Arial;
+background: linear-gradient(to right,#cfd9df,#e2ebf0);
+margin:0;
+}
+
+.container{
+width:400px;
+margin:80px auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 5px 12px rgba(0,0,0,0.2);
+}
+
+h2{
+text-align:center;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#4CAF50;
+color:white;
+border:none;
+border-radius:5px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#3e8e41;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Student Register</h2>
+
+<form onsubmit="registerStudent(); return false;">
+
+<input type="text" id="name" placeholder="Enter Name" required>
+
+<input type="email" id="email" placeholder="Enter Email" required>
+
+<input type="password" id="password" placeholder="Enter Password" required>
+
+<button type="submit">Register</button>
+
+</form>
+
+</div>
+
+<script>
+
+function registerStudent(){
+
+var name=document.getElementById("name").value;
+var email=document.getElementById("email").value;
+var password=document.getElementById("password").value;
+
+var student={
+name:name,
+email:email,
+password:password
+};
+
+localStorage.setItem("student",JSON.stringify(student));
+
+alert("Registration Successful");
+
+window.location.href="login.html";
+
+}
+
+</script>
+
+</body>
+</html>

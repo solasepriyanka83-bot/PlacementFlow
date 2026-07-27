@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CampusHire Login</title>
+
+<style>
+body{
+background:#4facfe;
+font-family:Arial;
+}
+
+.box{
+width:350px;
+margin:120px auto;
+padding:25px;
+background:white;
+text-align:center;
+border-radius:12px;
+}
+
+input,button{
+width:90%;
+padding:10px;
+margin:8px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+background:#667eea;
+color:white;
+border:none;
+cursor:pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>CampusHire Login</h2>
+
+<form id="loginForm">
+
+<input type="email" id="email" placeholder="Enter Email" required>
+
+<input type="password" id="password" placeholder="Enter Password" required>
+
+<button type="submit">Login</button>
+
+</form>
+
+<p>New Student? <a href="register.html">Register Here</a></p>
+
+</div>
+
+<script>
+
+document.getElementById("loginForm").addEventListener("submit", function(event){
+
+event.preventDefault();
+
+var email=document.getElementById("email").value;
+var password=document.getElementById("password").value;
+
+var student=JSON.parse(localStorage.getItem("student"));
+
+if(student && email===student.email && password===student.password){
+
+alert("Login Successful");
+
+window.location.href="lcddashbord.html";
+
+}
+else{
+
+alert("Invalid Email or Password");
+
+}
+
+});
+
+</script>
+
+</body>
+</html>

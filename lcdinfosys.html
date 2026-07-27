@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Infosys - CampusHire</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(to right,#cfd9df,#e2ebf0);
+}
+
+.container{
+max-width:800px;
+margin:40px auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 6px 12px rgba(0,0,0,0.15);
+text-align:center;
+}
+
+.company-logo{
+width:150px;
+margin:20px auto;
+}
+
+.details{
+font-size:18px;
+line-height:1.6;
+}
+
+.apply-button{
+width:200px;
+padding:12px;
+background:#0071c5;
+color:white;
+border:none;
+border-radius:5px;
+font-size:18px;
+cursor:pointer;
+margin-top:20px;
+}
+
+.back-button{
+display:block;
+width:200px;
+margin:20px auto;
+padding:10px;
+background:#333;
+color:white;
+border-radius:5px;
+text-decoration:none;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<img src="infosys-logo.png" class="company-logo">
+
+<h2>Infosys Recruitment</h2>
+
+<div class="details">
+
+<p><b>Role:</b> Software Developer</p>
+<p><b>Package:</b> 6 LPA</p>
+<p><b>Eligibility:</b> CS / IT</p>
+<p><b>Selection Process:</b> Written Test → Technical Interview → HR Interview</p>
+<p><b>Location:</b> India</p>
+
+</div>
+
+<button class="apply-button" onclick="applyJob()">Apply Now</button>
+
+<a href="lcdcompanies.html" class="back-button">Back to Companies</a>
+
+</div>
+
+<script>
+
+function applyJob(){
+
+alert("Application Submitted Successfully");
+
+// random result generate
+var result=["Accepted","Rejected"];
+
+var status=result[Math.floor(Math.random()*result.length)];
+
+localStorage.setItem("company","Infosys");
+localStorage.setItem("status",status);
+
+// popup OK click hone ke baad next page
+window.location.href="status.html";
+
+}
+
+</script>
+
+</body>
+</html>
